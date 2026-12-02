@@ -42,6 +42,17 @@ For each asset reference `name`:
 | Duplicate image file name, different bytes | Stop and ask user |
 | Note already in `articles/posts/` | Overwrite only if user asked to refresh; otherwise ask |
 
+## Body cleanup (import)
+
+Applied by `copy-note.ps1` to the post copy only (not the vault file).
+
+| Rule | Behavior |
+|------|----------|
+| Obsidian tags | Drop lines that are only `#tag` tokens (e.g. `#azure #rag`). |
+| About the Author | Find heading matching `(?im)^#{1,4}\s+About\s+(?:the\s+)?author\s*$`; remove that heading and everything after it; remove a trailing `---` and blank lines above the heading if present. |
+
+MkDocs hook `strip_about_author_section` in `mkdocs_hooks/obsidian.py` applies the same About-the-Author rule at build time for safety.
+
 ## Blog front matter (import)
 
 Written by `copy-note.ps1` (not part of the vault body):
